@@ -1,0 +1,435 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #79cf96;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+h1 {
+    color: #ffffff;
+    margin-bottom: 30px;
+}
+
+#contenedor-gatito {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+/* Burbuja de Diálogo */
+#burbuja-habla {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f7e099;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: 3px solid #f4d03f;
+    max-width: 200px;
+    min-height: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: #8c6a2c;
+    opacity: 0; 
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+#burbuja-habla::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid #f7e099;
+}
+
+/* El Gatito Mejorado */
+#gatito {
+    position: relative;
+    width: 200px;
+    height: 220px;
+    transform-origin: bottom;
+    animation: respirar 4s infinite ease-in-out;
+}
+
+@keyframes respirar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+
+/* Cabeza - Más ovalada y con detalles */
+.cabeza {
+    position: absolute;
+    width: 160px;
+    height: 140px;
+    background: linear-gradient(135deg, #332d2d 0%, #2a2525 100%);
+    border-radius: 70px 70px 60px 60px;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Ojos - Más felinos y expresivos */
+.ojo {
+    position: absolute;
+    width: 45px;
+    height: 30px;
+    background-color: #d3f055;
+    border-radius: 50% 50% 45% 45%;
+    top: 45px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.ojo.izquierda { 
+    left: 25px;
+    transform: rotate(-2deg);
+}
+.ojo.derecha { 
+    right: 25px;
+    transform: rotate(2deg);
+}
+
+/* Pupilas verticales estilo gato */
+.ojo::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 25px;
+    background-color: #000;
+    border-radius: 6px;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-60%);
+    transition: height 0.3s ease;
+}
+
+.ojo::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    top: 5px;
+    left: 10px;
+    opacity: 0.8;
+}
+
+/* Orejas - Más triangulares y realistas */
+.oreja {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 40px solid #332d2d;
+    top: 5px;
+    z-index: 1;
+}
+
+.oreja.izquierda {
+    left: 30px;
+    transform: rotate(-5deg);
+}
+
+.oreja.derecha {
+    right: 30px;
+    transform: rotate(5deg);
+}
+
+.oreja::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid #554a4a;
+    top: 8px;
+    left: -15px;
+}
+
+/* Nariz - Pequeña y triangular */
+.nariz {
+    position: absolute;
+    width: 20px;
+    height: 12px;
+    background-color: #ff9999;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Boca y bigotes mejorados */
+.boca {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background-color: #ff9999;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    transition: all 0.1s ease-out;
+}
+
+.boca::before,
+.boca::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 2px;
+    background-color: #f7e099;
+    top: 5px;
+}
+
+.boca::before {
+    left: -35px;
+    transform: rotate(-25deg);
+    transform-origin: right center;
+}
+
+.boca::after {
+    right: -35px;
+    transform: rotate(25deg);
+    transform-origin: left center;
+}
+
+/* Bigotes adicionales */
+.boca .bigote {
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background-color: #f7e099;
+}
+
+.boca .bigote:nth-child(1) { top: 2px; left: -30px; transform: rotate(-15deg); }
+.boca .bigote:nth-child(2) { top: 8px; left: -30px; transform: rotate(-5deg); }
+.boca .bigote:nth-child(3) { top: 2px; right: -30px; transform: rotate(15deg); }
+.boca .bigote:nth-child(4) { top: 8px; right: -30px; transform: rotate(5deg); }
+
+.boca.hablando {
+    animation: moverBoca 0.2s infinite alternate;
+}
+
+@keyframes moverBoca {
+    0% { height: 5px; }
+    100% { height: 15px; }
+}
+
+/* Cuerpo - Más ovalado y natural */
+.cuerpo {
+    position: absolute;
+    width: 140px;
+    height: 120px;
+    background: linear-gradient(135deg, #332d2d 0%, #2a2525 100%);
+    border-radius: 60px 60px 40px 40px;
+    top: 140px;
+    left: 30px;
+    z-index: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Patas delanteras pequeñas */
+.pata {
+    position: absolute;
+    width: 25px;
+    height: 40px;
+    background-color: #555252;
+    border-radius: 12px;
+    top: 180px;
+    z-index: 1;
+}
+
+.pata.izquierda {
+    left: 50px;
+    transform: rotate(10deg);
+}
+
+.pata.derecha {
+    right: 50px;
+    transform: rotate(-10deg);
+}
+
+#entrada-texto {
+    padding: 15px;
+    width: 80%;
+    max-width: 400px;
+    border: 3px solid #f4d03f;
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: #211c20;
+    color: #f7e099;
+}
+
+#entrada-texto:focus {
+    border-color: #f9e79f;
+}
+
+/* Variables CSS para el movimiento de pupilas */
+.ojo::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 25px;
+    background-color: #000;
+    border-radius: 6px;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%) translateX(var(--movimiento-x, 0px)) translateY(var(--movimiento-y, 0px));
+    transition: transform 0.1s ease-out;
+    transform-origin: center;
+}
+
+/* Ojos - Más felinos y expresivos */
+.ojo {
+    position: absolute;
+    width: 45px;
+    height: 30px;
+    background-color: #d3f055;
+    border-radius: 50% 50% 45% 45%;
+    top: 45px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.ojo.izquierda { 
+    left: 35px;
+    transform: rotate(-2deg);
+}
+.ojo.derecha { 
+    right: 35px;
+    transform: rotate(2deg);
+}
+
+/* Pupilas verticales estilo gato con movimiento limitado */
+.ojo::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 25px;
+    background-color: #000;
+    border-radius: 6px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateX(var(--movimiento-x, 0px)) translateY(var(--movimiento-y, 0px));
+    transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center;
+}
+
+/* Mantener el brillo del ojo en su posición original */
+.ojo::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    top: 5px;
+    left: 10px;
+    opacity: 0.8;
+    transition: none; /* El brillo no se mueve */
+}
+
+/* Animación especial para maullido */
+#gatito:active {
+    transform: scale(0.95);
+    transition: transform 0.1s;
+}
+
+/* Efecto de pulso al hacer clic */
+@keyframes pulsoMaullido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#gatito.maulliendo {
+    animation: pulsoMaullido 0.3s ease-in-out;
+}
+
+/* Efecto de ronroneo - vibración suave */
+@keyframes ronronear {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(0.5px) translateY(0.3px); }
+    50% { transform: translateX(0) translateY(0); }
+    75% { transform: translateX(-0.5px) translateY(-0.3px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+#gatito.ronroneando {
+    animation: ronronear 0.15s infinite;
+    cursor: pointer;
+}
+
+/* Efecto de pulso para maullido */
+@keyframes pulsoMaullido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+#gatito.maulliendo {
+    animation: pulsoMaullido 0.3s ease-in-out;
+}
+
+/* Collar rojo ajustado */
+.collar {
+    position: absolute;
+    width: 130px;
+    height: 18px;
+    background: linear-gradient(90deg, #ff0000, #cc0000, #ff0000);
+    border-radius: 6px;
+    top: 150px;
+    left: 35px;
+    z-index: 4;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Placa del collar ajustada */
+.placa {
+    position: absolute;
+    width: 25px;
+    height: 18px;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border: 1px solid #b8860b;
+    border-radius: 3px;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Texto de la placa ajustado */
+.nombre-placa {
+    font-size: 6px;
+    font-weight: bold;
+    color: #8b4513;
+    text-align: center;
+    line-height: 1;
+    text-shadow: 0 0.5px 0.5px rgba(255,255,255,0.5);
+}
